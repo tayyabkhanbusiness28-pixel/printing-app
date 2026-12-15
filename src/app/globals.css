@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
+/* Uniform Theme: SmartPrint Pro Windows Desktop (Single Source of Truth: src/styles/theme.tokens.json) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-sidebar: #111B30;
+  --color-primary: #0866F5;
+  --color-secondary: #168BFF;
+  --color-canvas: #F5F7FF;
+  --color-card: #FFFFFF;
+  --color-text: #101A36;
+  --color-muted: #667493;
+  --color-success: #16A34A;
+  --color-border: #DCE4F5;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-sidebar: var(--color-sidebar);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-canvas: var(--color-canvas);
+  --color-card: var(--color-card);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-success: var(--color-success);
+  --color-border: var(--color-border);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-geist-sans), "Segoe UI", system-ui, -apple-system, sans-serif;
 }

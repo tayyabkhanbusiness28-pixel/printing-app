@@ -1,0 +1,228 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T17:45:01.703Z",
+  "connectors": [
+    {
+      "id": "terminal-probe",
+      "kind": "terminal",
+      "triggers": [
+        "terminal",
+        "cli",
+        "node",
+        "next",
+        "build",
+        "env",
+        "runtime",
+        "test"
+      ],
+      "fallbacks": [
+        "git-sentinel"
+      ],
+      "module": ".ai-env/connectors/terminal-probe.mjs",
+      "probe": "terminal-metadata-probe",
+      "status": "verified",
+      "description": "Tests Node, Git, Next.js version, dependency bloat ceiling, and optional build check via terminal metadata."
+    },
+    {
+      "id": "console-probe",
+      "kind": "console",
+      "triggers": [
+        "console",
+        "telemetry",
+        "health",
+        "api",
+        "http",
+        "runtime",
+        "logs",
+        "test"
+      ],
+      "fallbacks": [
+        "terminal-probe",
+        "lazy-audit"
+      ],
+      "module": ".ai-env/connectors/console-probe.mjs",
+      "probe": "console-telemetry-probe",
+      "status": "verified",
+      "description": "Probes /api/env/health and console metadata telemetry contract; falls back to static contract + terminal probe."
+    },
+    {
+      "id": "security-audit",
+      "kind": "audit",
+      "triggers": [
+        "security",
+        "csp",
+        "headers",
+        "xss",
+        "secrets",
+        "audit",
+        "hardening"
+      ],
+      "fallbacks": [
+        "terminal-probe"
+      ],
+      "module": ".ai-env/connectors/security-audit.mjs",
+      "probe": "security-headers-and-secrets-probe",
+      "status": "verified",
+      "description": "Verifies strict CSP & HTTP security headers in next.config.mjs and scans src/ for unsafe patterns or secret leaks."
+    },
+    {
+      "id": "lazy-audit",
+      "kind": "audit",
+      "triggers": [
+        "lazy",
+        "dynamic",
+        "suspense",
+        "bundle",
+        "performance",
+        "optimize",
+        "bloat",
+        "turbopack",
+        "tracing",
+        "path.join",
+        "fs",
+        "usePathname",
+        "useParams",
+        "cacheComponents",
+        "prerender"
+      ],
+      "fallbacks": [
+        "terminal-probe"
+      ],
+      "module": ".ai-env/connectors/lazy-audit.mjs",
+      "probe": "lazy-loading-and-weight-probe",
+      "status": "verified",
+      "description": "Wrap Client Components calling usePathname/useParams in <Suspense> or use Server generateStaticParams when cacheComponents: true is enabled."
+    },
+    {
+      "id": "theme-parity",
+      "kind": "audit",
+      "triggers": [
+        "theme",
+        "color",
+        "figma",
+        "tokens",
+        "css",
+        "design",
+        "ui"
+      ],
+      "fallbacks": [
+        "lazy-audit"
+      ],
+      "module": ".ai-env/connectors/theme-parity.mjs",
+      "probe": "uniform-theme-parity-probe",
+      "status": "verified",
+      "description": "Verifies uniform Obsidian Intelligence color tokens match across theme.tokens.json, globals.css, and figma-blueprint.json."
+    },
+    {
+      "id": "git-sentinel",
+      "kind": "git",
+      "triggers": [
+        "git",
+        "commit",
+        "diff",
+        "branch",
+        "history",
+        "checkpoint",
+        "status"
+      ],
+      "fallbacks": [],
+      "module": ".ai-env/connectors/git-sentinel.mjs",
+      "probe": "git-workspace-metadata-probe",
+      "status": "verified",
+      "description": "Reads git status, branch, recent commits, and dirty file metadata with zero token waste."
+    },
+    {
+      "id": "smartprint-ui",
+      "kind": "ui",
+      "triggers": [
+        "smartprint",
+        "dashboard",
+        "print",
+        "payments",
+        "history",
+        "zod",
+        "pricing",
+        "pkr"
+      ],
+      "fallbacks": [
+        "theme-parity",
+        "lazy-audit"
+      ],
+      "module": ".ai-env/connectors/smartprint-ui.mjs",
+      "probe": "smartprint-ui-metadata-probe",
+      "status": "draft",
+      "description": "SmartPrint Pro Phase 1 Windows Desktop UI: navy sidebar (#101B32), blue hero (#0866F5->#168BFF), Zod upload/settings validation, server PKR quote API."
+    },
+    {
+      "id": "windows-print-agent",
+      "kind": "integration",
+      "triggers": [
+        "usb",
+        "printer",
+        "spooler",
+        "windows",
+        "agent",
+        "heartbeat"
+      ],
+      "fallbacks": [
+        "console-probe",
+        "terminal-probe"
+      ],
+      "module": ".ai-env/connectors/windows-print-agent.mjs",
+      "probe": "windows-print-agent-metadata-probe",
+      "status": "verified",
+      "description": "Windows 10/11 USB smartprint-agent polls paid jobs, downloads docs, submits to Windows Print Spooler, and verifies physical completion."
+    },
+    {
+      "id": "whatsapp-billing",
+      "kind": "integration",
+      "triggers": [
+        "whatsapp",
+        "invoice",
+        "pdf",
+        "billing",
+        "twilio",
+        "meta",
+        "webhook"
+      ],
+      "fallbacks": [
+        "security-audit",
+        "console-probe"
+      ],
+      "module": ".ai-env/connectors/whatsapp-billing.mjs",
+      "probe": "whatsapp-billing-metadata-probe",
+      "status": "verified",
+      "description": "Provider-based WhatsApp Business (Meta Cloud + Twilio + Sandbox) & pdf-lib automatic invoice pipeline triggered strictly after server-side payment verification."
+    },
+    {
+      "id": "whatsapp-baileys",
+      "kind": "integration",
+      "triggers": [
+        "whatsapp",
+        "baileys",
+        "qr",
+        "socket.io",
+        "invoice",
+        "pdf",
+        "consent",
+        "4001",
+        "env",
+        "api-key",
+        "csp",
+        "ENOTEMPTY",
+        "rmdir",
+        "windows",
+        "wa-auth",
+        "clearAuthFolder"
+      ],
+      "fallbacks": [
+        "whatsapp-billing",
+        "console-probe"
+      ],
+      "module": ".ai-env/connectors/whatsapp-baileys.mjs",
+      "probe": "whatsapp-baileys-metadata-probe",
+      "status": "verified",
+      "description": "On Windows, remove files inside .wa-auth with maxRetries instead of rmdir on the root folder to prevent ENOTEMPTY crashes on QR timeout/logout."
+    }
+  ]
+}

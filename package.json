@@ -4,17 +4,38 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:all": "node scripts/dev-all.mjs",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "env:context": "node .ai-env/cli.mjs context",
+    "env:ask": "node .ai-env/cli.mjs ask",
+    "env:test": "node .ai-env/cli.mjs test",
+    "env:test:deep": "node .ai-env/cli.mjs test --deep",
+    "env:learn": "node .ai-env/cli.mjs learn",
+    "env:record": "node .ai-env/cli.mjs record",
+    "env:git": "node .ai-env/cli.mjs git"
   },
   "dependencies": {
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.91.0",
+    "mongoose": "^9.13.4",
     "next": "16.5.1",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "socket.io-client": "^4.8.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.3.3",
+    "typescript": "^7.0.2"
   }
 }

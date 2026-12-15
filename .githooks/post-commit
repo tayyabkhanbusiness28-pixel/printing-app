@@ -1,0 +1,7 @@
+#!/bin/sh
+# Optional Git hook to auto-record commits into the bounded Mini-LLM Ledger.
+# Enable with: git config core.hooksPath .githooks
+MSG=$(git log -1 --pretty=%s 2>/dev/null)
+if [ -n "$MSG" ]; then
+  node .ai-env/cli.mjs record --type "perf" --summary "git commit: $MSG" --connector "git-sentinel" >/dev/null 2>&1 || true
+fi

@@ -1,0 +1,27 @@
+{
+  "$schema": "smartprint-pro-theme-v2",
+  "name": "SmartPrint Pro Windows Desktop",
+  "mode": "light-desktop-with-navy-sidebar",
+  "gridBasePx": 8,
+  "colors": {
+    "sidebar": "#111B30",
+    "primary": "#0866F5",
+    "secondary": "#168BFF",
+    "canvas": "#F5F7FF",
+    "card": "#FFFFFF",
+    "text": "#101A36",
+    "muted": "#667493",
+    "success": "#16A34A",
+    "border": "#DCE4F5",
+    "warning": "#D97706",
+    "danger": "#DC2626"
+  },
+  "typography": {
+    "sans": "var(--font-geist-sans)",
+    "mono": "var(--font-geist-mono)"
+  },
+  "radii": {
+    "card": "16px",
+    "pill": "9999px"
+  }
+}

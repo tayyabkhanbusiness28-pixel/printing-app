@@ -1,0 +1,7 @@
+# MINI-LLM LAZY-LOAD DEV ENVIRONMENT (Cursor Rules)
+# Canonical Diagram, Figma Artboard, Schemas & Strict Rules: top of AGENTS.md.
+# 1. Always boot via: node .ai-env/cli.mjs context (never read .ai-env/ledger/archive/* upfront).
+# 2. Discover connectors & fallbacks before coding: node .ai-env/cli.mjs ask "<query>".
+# 3. After any fix or new model, capture pattern/connector (`learn`) & update bounded ledger (`record`).
+# 4. Run metadata self-tests (`npm run env:test`) and check git (`npm run env:git`).
+# 5. Enforce uniform theme (src/styles/theme.tokens.json), lazy-loading (next/dynamic + Suspense), and CSP/security headers.

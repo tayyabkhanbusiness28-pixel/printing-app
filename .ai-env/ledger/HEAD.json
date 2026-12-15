@@ -1,0 +1,214 @@
+{
+  "schema": "ai-env-ledger-head-v1",
+  "maxEntries": 15,
+  "archivedCount": 11,
+  "entries": [
+    {
+      "id": "L-20261215-026",
+      "ts": "2026-12-15T15:01:19.072Z",
+      "type": "ui",
+      "summary": "Replaced HeroBanner SVG with compact 144-160px uploaded 3D printer image (public/images/hero-printer.png)",
+      "files": [
+        "src/components/dashboard/HeroBanner.tsx",
+        "public/images/hero-printer.png"
+      ],
+      "connector": "smartprint-ui",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-025",
+      "ts": "2026-12-15T14:24:21.272Z",
+      "type": "ui",
+      "summary": "Upgraded SmartPrint Pro to Dashboard V32 floating sidebar with live clock, Light/Dark mode switch, hover cards & Recharts analytics",
+      "files": [
+        "src/components/layout/Sidebar.tsx",
+        "src/components/dashboard/WelcomeHeader.tsx",
+        "src/components/dashboard/PerformanceAnalytics.tsx",
+        "src/app/globals.css"
+      ],
+      "connector": "smartprint-ui",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-024",
+      "ts": "2026-12-15T14:17:18.129Z",
+      "type": "ui",
+      "summary": "Upgraded Dashboard to V63 style: whileHover y:-5 cards, circular readiness ring, Overview/Analytics switcher & Recharts",
+      "files": [
+        "src/components/dashboard/StatusCard.tsx",
+        "src/components/dashboard/HeroBanner.tsx",
+        "src/components/dashboard/PrintAnalyticsPanel.tsx",
+        "src/components/dashboard/DashboardView.tsx"
+      ],
+      "connector": "smartprint-ui",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-023",
+      "ts": "2026-12-15T14:12:58.609Z",
+      "type": "ui",
+      "summary": "Upgraded SmartPrint Pro to Glassy Dashboard V30: frosted glass-shell, glass-card StatCards, Recharts Analytics, Pipeline & Services tabs",
+      "files": [
+        "src/app/globals.css",
+        "src/components/layout/DesktopShell.tsx",
+        "src/components/dashboard/DashboardView.tsx",
+        "src/components/dashboard/GlassyAnalyticsTab.tsx"
+      ],
+      "connector": "theme-parity",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-022",
+      "ts": "2026-12-15T14:06:07.779Z",
+      "type": "ui",
+      "summary": "Added animated particle Moon/Sun ThemeParticleSwitch at left-side top of DesktopShell with full light/dark CSS theme support",
+      "files": [
+        "src/components/ui/ThemeParticleSwitch.tsx",
+        "src/components/layout/DesktopShell.tsx",
+        "src/app/globals.css"
+      ],
+      "connector": "theme-parity",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-021",
+      "ts": "2026-12-15T13:45:19.084Z",
+      "type": "ui",
+      "summary": "Added animated ThemeSwitchButton with particle moon/sun morph at top-right of DesktopShell and dark mode tokens",
+      "files": [
+        "src/components/ui/ThemeSwitchButton.tsx",
+        "src/components/layout/DesktopShell.tsx",
+        "src/app/globals.css"
+      ],
+      "connector": "theme-parity",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-020",
+      "ts": "2026-12-15T13:40:43.365Z",
+      "type": "ui",
+      "summary": "Removed top AppHeader bar from DesktopShell and expanded Sidebar height to full h-screen",
+      "files": [
+        "src/components/layout/DesktopShell.tsx",
+        "src/components/layout/Sidebar.tsx"
+      ],
+      "connector": "smartprint-ui",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-019",
+      "ts": "2026-12-15T13:39:39.277Z",
+      "type": "ui",
+      "summary": "Simplified Header.tsx right side to keep only the Connected indicator",
+      "files": [
+        "src/components/layout/Header.tsx"
+      ],
+      "connector": "smartprint-ui",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-018",
+      "ts": "2026-12-15T13:33:59.788Z",
+      "type": "ui",
+      "summary": "Upgraded Sidebar.tsx to Sidebar V11 style with collapse/expand spring rail, search, layoutId white pill, tree submenus & hover tooltips",
+      "files": [
+        "src/components/layout/Sidebar.tsx"
+      ],
+      "connector": "smartprint-ui",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261215-017",
+      "ts": "2026-12-15T13:31:09.880Z",
+      "type": "ui",
+      "summary": "Built animated dark-glass /login and /register pages and AdminAuthGate matching reference video",
+      "files": [
+        "src/components/auth/AnimatedAuthCard.tsx",
+        "src/app/(auth)/login/page.tsx",
+        "src/app/(auth)/register/page.tsx",
+        "src/components/ui/AdminAuthGate.tsx"
+      ],
+      "connector": "smartprint-ui",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261214-016",
+      "ts": "2026-12-14T17:51:43.858Z",
+      "type": "fix",
+      "summary": "Fixed detached whatsapp-service auto-launch with explicit PORT=4001 and verified live QR generation",
+      "files": [
+        "src/services/whatsapp-launcher.ts",
+        "scripts/dev-all.mjs"
+      ],
+      "connector": "whatsapp-baileys",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261214-015",
+      "ts": "2026-12-14T17:49:37.946Z",
+      "type": "fix",
+      "summary": "Added detached whatsapp-service auto-launcher and dev:all script so port 4001 stays online across Next.js requests",
+      "files": [
+        "src/services/whatsapp-launcher.ts",
+        "src/app/api/whatsapp/status/route.ts",
+        "src/app/api/whatsapp/connect/route.ts",
+        "scripts/dev-all.mjs"
+      ],
+      "connector": "whatsapp-baileys",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261214-014",
+      "ts": "2026-12-14T17:45:01.814Z",
+      "type": "fix",
+      "summary": "Fixed Windows ENOTEMPTY crash in clearAuthFolder() during Baileys QR timeout/logout",
+      "files": [
+        "whatsapp-service/src/baileys/auth.ts",
+        "whatsapp-service/src/baileys/events.ts"
+      ],
+      "connector": "whatsapp-baileys",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261214-013",
+      "ts": "2026-12-14T17:38:36.477Z",
+      "type": "fix",
+      "summary": "Prioritized consented customers in Generate Invoice and added live consent status + opt-in option in ManualWhatsAppModal",
+      "files": [
+        "src/components/invoices/InvoicesView.tsx",
+        "src/components/whatsapp/ManualWhatsAppModal.tsx"
+      ],
+      "connector": "whatsapp-baileys",
+      "git": "master@ae89a35",
+      "verified": true
+    },
+    {
+      "id": "L-20261214-012",
+      "ts": "2026-12-14T17:29:18.351Z",
+      "type": "fix",
+      "summary": "Resolved whatsapp-service offline banner: added .env loader, matching local keys, CSP connect-src 4001, and public-safe Socket.IO status",
+      "files": [
+        "whatsapp-service/src/config/env.ts",
+        "whatsapp-service/src/server.ts",
+        "next.config.mjs",
+        "src/app/api/whatsapp/status/route.ts"
+      ],
+      "connector": "whatsapp-baileys",
+      "git": "master@ae89a35",
+      "verified": true
+    }
+  ]
+}

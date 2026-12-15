@@ -1,0 +1,30 @@
+{
+  "artboard": "SmartPrint Pro — Windows 11 Desktop Print Management",
+  "version": "1.2.0",
+  "frames": {
+    "desktop": { "width": 1440, "height": 900, "columns": 12, "gutter": 24 },
+    "mobile": { "width": 390, "height": 844, "columns": 4, "gutter": 16 }
+  },
+  "themeRef": "src/styles/theme.tokens.json",
+  "colors": {
+    "sidebar": "#111B30",
+    "primary": "#0866F5",
+    "secondary": "#168BFF",
+    "canvas": "#F5F7FF",
+    "card": "#FFFFFF",
+    "text": "#101A36",
+    "muted": "#667493",
+    "success": "#16A34A",
+    "border": "#DCE4F5",
+    "warning": "#D97706",
+    "danger": "#DC2626"
+  },
+  "layers": [
+    { "id": "window-header", "kind": "desktop-shell", "lazy": false, "height": 48 },
+    { "id": "navy-sidebar", "kind": "desktop-shell", "lazy": false, "width": 260 },
+    { "id": "dashboard-welcome-cards", "kind": "page-content", "lazy": false },
+    { "id": "hero-and-quick-actions", "kind": "page-content", "lazy": false },
+    { "id": "recent-activity-and-subscription", "kind": "dynamic-chunk", "lazy": true, "module": "src/components/dashboard/RecentActivity.tsx" },
+    { "id": "print-workspace", "kind": "dynamic-chunk", "lazy": true, "module": "src/components/printing/DocumentPreview.tsx" }
+  ]
+}

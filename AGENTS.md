@@ -1,3 +1,114 @@
+# 🧠 MINI-LLM LAZY-LOAD DEV ENVIRONMENT — STRICT PERMANENT DIRECTIVE
+> **VISIBLE TO EVERY AI TOOL (Antigravity, Gemini, Codex, Claude, Cursor, Copilot):**
+> Read this top contract FIRST. **NEVER** dump full directories, logs, or archive files into context.
+> Run `node .ai-env/cli.mjs context` (or read `.ai-env/ledger/HEAD.json` + `.ai-env/connectors/registry.json`) to boot in `< 500` tokens.
+
+---
+
+## 🎨 FIGMA ARTBOARD & UNIFORM COLOR THEME (SINGLE SOURCE OF TRUTH)
+
+```text
++========================================================================================+
+| FIGMA FRAME: "SmartPrint Pro — Windows Desktop" (1440px Desktop / 390px Mobile | 8px)  |
++========================================================================================+
+| [THEME TOKENS] Sidebar:#111B30 | Primary:#0866F5 | Secondary:#168BFF | Canvas:#F5F7FF  |
+| Card:#FFFFFF | Text:#101A36 | Muted:#667493 | Success:#16A34A | Border:#DCE4F5         |
++----------------------------------------------------------------------------------------+
+|  TOP BAR (Static Shell, 0KB Client JS)                                                 |
+|  [● MINI-LLM ENV]   [Security: CSP+Headers]   [Lazy: Dynamic+Suspense]   [Env: Healthy]|
++----------------------------------------------------------------------------------------+
+|  HERO BLUEPRINT & TELEMETRY STRIP                                                      |
+|  +----------------------------------------+  +--------------------------------------+  |
+|  | 1. System Flow & Fallback Graph        |  | 2. Uniform Theme & Figma Spec        |  |
+|  | Query -> Router -> Connector -> Probe  |  | Swatches + Token Parity Check: PASS  |  |
+|  +----------------------------------------+  +--------------------------------------+  |
++----------------------------------------------------------------------------------------+
+|  LAZY-LOADED TABS (Loaded ONLY on interaction via next/dynamic + Suspense)             |
+|  [ Architecture Diagram ]  [ Figma Artboard ]  [ Console/Terminal Probes ]  [ Ledger ] |
+|  +----------------------------------------------------------------------------------+  |
+|  | Active Lazy Chunk Drawer:                                                        |  |
+|  |  - Primary Connector -> Fallback Chain -> Metadata Probe {ok, ms, channel}       |  |
+|  |  - Rolling Ledger HEAD (<=15 entries) + Git Sync Status                          |  |
+|  +----------------------------------------------------------------------------------+  |
++========================================================================================+
+```
+
+---
+
+## 🗺️ FULL ARCHITECTURE DIAGRAM & SELF-GROWING INTELLIGENCE LOOP
+
+```mermaid
+flowchart LR
+    U["AI Tool / Developer Query"] --> C["Lazy Boot: cli.mjs context (<500 tokens)"]
+    C --> R["Mini-LLM Intent Router (.ai-env/engine/router.mjs)"]
+    R --> D{"Discover in registry.json & patterns.json?"}
+    D -- "Hit" --> P["Lazy import() Primary Connector"]
+    D -- "Miss / New Model" --> L["Build Minimal Connector & Register Metadata"]
+    P --> F{"Probe / Execute OK?"}
+    F -- "Yes" --> M["Emit Metadata (Console / Terminal / HTTP)"]
+    F -- "No -> Auto Fallback" --> FB["Walk fallbacks[] on Existing Connectors"]
+    FB --> M
+    L --> M
+    M --> LED["Record in Bounded Ledger HEAD.json (Max 15) -> Archive YYYY-MM.jsonl"]
+    LED --> GIT["Git Sentinel (git status / diff / checkpoint)"]
+```
+
+---
+
+## 📐 CANONICAL SCHEMAS (CONNECTOR, LEDGER, PATTERN, THEME)
+
+```json
+{
+  "ConnectorMeta": {
+    "id": "string (kebab-case)",
+    "kind": "terminal | console | audit | git | model | integration",
+    "triggers": ["keyword"],
+    "fallbacks": ["existing-connector-id"],
+    "module": ".ai-env/connectors/<id>.mjs",
+    "probe": "metadata-self-test-name",
+    "status": "verified | degraded | draft"
+  },
+  "LedgerEntry": {
+    "id": "L-YYYYMMDD-NNN",
+    "ts": "ISO-8601",
+    "type": "fix | model | connector | security | ui | perf",
+    "summary": "<=120 chars compact summary",
+    "files": ["relative/path"],
+    "connector": "connector-id",
+    "git": "short-sha-or-branch",
+    "verified": true
+  },
+  "ThemeTokens": {
+    "sidebar": "#111B30", "primary": "#0866F5", "secondary": "#168BFF",
+    "canvas": "#F5F7FF", "card": "#FFFFFF", "text": "#101A36", "muted": "#667493",
+    "success": "#16A34A", "border": "#DCE4F5", "warning": "#D97706", "danger": "#DC2626"
+  }
+}
+```
+
+---
+
+## 🔒 STRICT OPERATING RULES FOR EVERY AI AGENT
+
+1. **Lazy-Load & Token Economy (Anti-Bloat)**:
+   - Start every session with `node .ai-env/cli.mjs context` or `node .ai-env/cli.mjs ask "<task>"`.
+   - NEVER read `.ai-env/ledger/archive/*` or all connectors at once; load only the matched file/connector.
+   - Keep `HEAD.json` capped at **15 entries** (older entries auto-archive to `archive/YYYY-MM.jsonl`).
+2. **Grow Smarter After Every Issue or New Model**:
+   - Before coding, run `node .ai-env/cli.mjs discover "<keywords>"` to reuse existing connectors/fixes.
+   - If a connector fails, execute its `fallbacks[]` chain before creating a new workaround.
+   - After fixing any bug or implementing a new model/capability, update/add a connector or pattern (`node .ai-env/cli.mjs learn ...`) and record it (`node .ai-env/cli.mjs record ...`).
+3. **Self-Testing via Metadata (Console & Terminal)**:
+   - Always verify changes with `npm run env:test` (runs terminal, console/API, security, lazy-load, theme-parity, and git metadata probes).
+4. **Application Standards (Next.js 16.5.1)**:
+   - **Secured**: Strict CSP & security headers in `next.config.mjs`, zero secrets in client/DTOs.
+   - **Optimized & Lazy-Load**: `cacheComponents: true`, `next/dynamic` + `<Suspense>` for interactive client modules, zero unnecessary npm dependencies.
+   - **Uniform Color Theme**: Always use CSS variables / tokens from `src/styles/theme.tokens.json` & `src/app/globals.css`.
+5. **Git Discipline**:
+   - Check `npm run env:git` before and after work. Keep the working tree clean and commit meaningful checkpoints.
+
+---
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

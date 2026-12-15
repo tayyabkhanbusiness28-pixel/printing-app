@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0",
+  "maxPatterns": 64,
+  "patterns": [
+    {
+      "id": "P-WHATSAPP-BAILEYS",
+      "keywords": [
+        "whatsapp-baileys",
+        "ENOTEMPTY",
+        "rmdir",
+        "windows",
+        "wa-auth",
+        "clearAuthFolder"
+      ],
+      "connectorId": "whatsapp-baileys",
+      "fallbacks": [
+        "whatsapp-billing",
+        "console-probe"
+      ],
+      "resolution": "On Windows, remove files inside .wa-auth with maxRetries instead of rmdir on the root folder to prevent ENOTEMPTY crashes on QR timeout/logout."
+    },
+    {
+      "id": "P-WHATSAPP-BILLING",
+      "keywords": [
+        "whatsapp-billing",
+        "whatsapp",
+        "invoice",
+        "pdf",
+        "billing",
+        "twilio",
+        "meta",
+        "webhook"
+      ],
+      "connectorId": "whatsapp-billing",
+      "fallbacks": [
+        "security-audit",
+        "console-probe"
+      ],
+      "resolution": "Provider-based WhatsApp Business (Meta Cloud + Twilio + Sandbox) & pdf-lib automatic invoice pipeline triggered strictly after server-side payment verification."
+    },
+    {
+      "id": "P-WINDOWS-PRINT-AGENT",
+      "keywords": [
+        "windows-print-agent",
+        "usb",
+        "printer",
+        "spooler",
+        "windows",
+        "agent",
+        "heartbeat"
+      ],
+      "connectorId": "windows-print-agent",
+      "fallbacks": [
+        "console-probe",
+        "terminal-probe"
+      ],
+      "resolution": "Windows 10/11 USB smartprint-agent polls paid jobs, downloads docs, submits to Windows Print Spooler, and verifies physical completion."
+    },
+    {
+      "id": "P-SMARTPRINT-UI",
+      "keywords": [
+        "smartprint-ui",
+        "smartprint",
+        "dashboard",
+        "print",
+        "payments",
+        "history",
+        "zod",
+        "pricing",
+        "pkr"
+      ],
+      "connectorId": "smartprint-ui",
+      "fallbacks": [
+        "theme-parity",
+        "lazy-audit"
+      ],
+      "resolution": "SmartPrint Pro Phase 1 Windows Desktop UI: navy sidebar (#101B32), blue hero (#0866F5->#168BFF), Zod upload/settings validation, server PKR quote API."
+    },
+    {
+      "id": "P-LAZY-AUDIT",
+      "keywords": [
+        "lazy-audit",
+        "usePathname",
+        "useParams",
+        "cacheComponents",
+        "suspense",
+        "prerender"
+      ],
+      "connectorId": "lazy-audit",
+      "fallbacks": [
+        "terminal-probe"
+      ],
+      "resolution": "Wrap Client Components calling usePathname/useParams in <Suspense> or use Server generateStaticParams when cacheComponents: true is enabled."
+    },
+    {
+      "id": "P-NEXT16-CACHE-DYNAMIC",
+      "keywords": [
+        "cacheComponents",
+        "prerender",
+        "new Date",
+        "dynamic",
+        "suspense",
+        "next16"
+      ],
+      "connectorId": "lazy-audit",
+      "fallbacks": [
+        "terminal-probe"
+      ],
+      "resolution": "With cacheComponents: true in Next 16.5.1, wrap runtime-dynamic Server/Client sections in <Suspense> or use Client hooks/use cache instead of synchronous render-time IO."
+    },
+    {
+      "id": "P-TOKEN-ECONOMY-BOOT",
+      "keywords": [
+        "tokens",
+        "context",
+        "ledger",
+        "history",
+        "exhaust",
+        "slow",
+        "heavy",
+        "bloat"
+      ],
+      "connectorId": "git-sentinel",
+      "fallbacks": [
+        "terminal-probe"
+      ],
+      "resolution": "Never read ledger/archive/* or all files upfront. Run `node .ai-env/cli.mjs context` to load <=15 HEAD entries and compact connector index (<500 tokens)."
+    },
+    {
+      "id": "P-CONSOLE-HTTP-FALLBACK",
+      "keywords": [
+        "console",
+        "health",
+        "ECONNREFUSED",
+        "server",
+        "probe",
+        "metadata"
+      ],
+      "connectorId": "console-probe",
+      "fallbacks": [
+        "terminal-probe",
+        "lazy-audit"
+      ],
+      "resolution": "If live HTTP health probe fails because dev server is stopped, console-probe falls back to static telemetry contract + terminal-probe automatically."
+    },
+    {
+      "id": "P-UNIFORM-THEME-SYNC",
+      "keywords": [
+        "theme",
+        "color",
+        "figma",
+        "hex",
+        "css",
+        "tokens"
+      ],
+      "connectorId": "theme-parity",
+      "fallbacks": [
+        "lazy-audit"
+      ],
+      "resolution": "Edit src/styles/theme.tokens.json as single source of truth and keep globals.css and .ai-env/design/figma-blueprint.json in sync; verify with theme-parity."
+    }
+  ]
+}

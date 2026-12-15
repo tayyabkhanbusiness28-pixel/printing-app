@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!whatsapp-service/.env.example
+!smartprint-agent/.env.example
 
 # vercel
 .vercel
@@ -39,3 +42,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local runtime storage & uploads
+/.data/
+/uploads/
+/.wa-auth/
+/whatsapp-service/.wa-auth/
